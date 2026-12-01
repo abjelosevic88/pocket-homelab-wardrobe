@@ -320,7 +320,7 @@ func TestManifestCapabilities(t *testing.T) {
 	for _, o := range rows(m, "offers") {
 		offered[fmt.Sprint(o["scope"])] = true
 	}
-	for scope, want := range map[string]bool{core.ScopeSearch: true, core.ScopeDay: true, core.ScopeWidget: true, core.ScopeCapture: false, "wardrobe:read": true, "wardrobe:write": true, core.ScopeMoveExport: true} {
+	for scope, want := range map[string]bool{core.ScopeSearch: true, core.ScopeDay: true, core.ScopeWidget: true, core.ScopeCapture: false, "wardrobe:read": true, "wardrobe:write": true, core.ScopeMoveExport: true, core.ScopeRecords: true} {
 		if offered[scope] != want {
 			t.Errorf("offer %s = %v, want %v", scope, offered[scope], want)
 		}

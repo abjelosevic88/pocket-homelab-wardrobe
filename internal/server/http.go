@@ -164,6 +164,7 @@ func (s *Server) Router() http.Handler {
 				r.Get("/backup", s.handleBackup)
 				r.Get("/export.csv", s.handleExportCSV)
 				r.Get(strings.TrimPrefix(core.PortablePath, "/api/v1"), portable.Handler())
+				r.Get(strings.TrimPrefix(core.RecordsPath, "/api/v1"), s.recordsRoute().Handler())
 			})
 		})
 	})
